@@ -3,3 +3,7 @@ __pycache__/
 .env
 .venv/
 venv/
+
+# Agent handoffs stay local in public repos
+docs/HANDOFF.md
+docs/archive/
