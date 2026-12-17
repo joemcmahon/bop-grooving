@@ -5,7 +5,8 @@ a somewhat snarky and flippant little bot, who tends to pipe up when he's mentio
 who has a fascination with Brian Eno's Oblique Strategies.
 
 This repository implements a Discord bot that uses presence intent to lurk in all the channels, and
-message intent to watch the text go by and chime in when someone mentions him or "oblique" or "strategies".
+message intent to watch the text go by and chime in when someone mentions him. Ask him for a "strategy" (or say "oblique") while addressing him
+and he'll hand you an Oblique Strategy.
 
 This version of Spud keeps his responses in YAML files, making it easy to expand his vocabulary. His self-recognition
 is hard-coded but there's no reason that couldn't be moved to his .env at a later date to make other lurker bots.

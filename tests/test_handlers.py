@@ -96,8 +96,12 @@ class TestDispatch:
         result = dispatch("hey, what's your strategy?", is_mentioned=True)
         assert result == MatchResult.OBLIQUE
 
-    def test_oblique_fires_without_mention(self):
+    def test_oblique_requires_mention(self):
         result = dispatch("try a different strategy", is_mentioned=False)
+        assert result is None
+
+    def test_oblique_with_mention(self):
+        result = dispatch("spud, give me a strategy", is_mentioned=True)
         assert result == MatchResult.OBLIQUE
 
     def test_greeting_requires_mention(self):

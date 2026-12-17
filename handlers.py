@@ -55,13 +55,13 @@ class MatchResult(Enum):
 
 def dispatch(text: str, is_mentioned: bool) -> MatchResult | None:
     """Run text through matcher chain in priority order. Returns match type or None."""
-    # 1. Oblique — passive, no mention needed
-    if matches_oblique(text) and random.random() < OBLIQUE_PROBABILITY:
-        return MatchResult.OBLIQUE
-
-    # Everything below requires mention/DM
+    # Spud only responds when mentioned or DMed
     if not is_mentioned:
         return None
+
+    # 1. Oblique — checked first so "hey spud, any strategies?" gets one
+    if matches_oblique(text) and random.random() < OBLIQUE_PROBABILITY:
+        return MatchResult.OBLIQUE
 
     # 2. Greeting
     if matches_greeting(text) and random.random() < GREETING_PROBABILITY:
