@@ -1,5 +1,5 @@
 services:
-  spud:
+  bop:
     build: .
     env_file: .env
     environment:
